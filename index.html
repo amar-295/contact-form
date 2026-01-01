@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="success-toast" class="toast hidden" role="alert" aria-live="assertive">
+    <div class="toast-header">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" fill="none" viewBox="0 0 20 21" aria-hidden="true">
+        <path fill="#fff" d="M14.28 7.72a.748.748 0 0 1 0 1.06l-5.25 5.25a.748.748 0 0 1-1.06 0l-2.25-2.25a.75.75 0 1 1 1.06-1.06l1.72 1.72 4.72-4.72a.75.75 0 0 1 1.06 0Zm5.47 2.78A9.75 9.75 0 1 1 10 .75a9.76 9.76 0 0 1 9.75 9.75Zm-1.5 0A8.25 8.25 0 1 0 10 18.75a8.26 8.26 0 0 0 8.25-8.25Z"/>
+      </svg>
+      <strong>Message Sent!</strong>
+    </div>
+    <p>Thanks for completing the form. We'll be in touch soon!</p>
+  </div>
+
+  <main class="card">
+    <h1>Contact Us</h1>
+
+    <form id="contact-form" novalidate>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="firstName" name="firstName" aria-describedby="error-firstName">
+          <span id="error-firstName" class="error-msg">This field is required</span>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last Name <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="lastName" name="lastName" aria-describedby="error-lastName">
+          <span id="error-lastName" class="error-msg">This field is required</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+        <input type="email" id="email" name="email" aria-describedby="error-email">
+        <span id="error-email" class="error-msg">Please enter a valid email address</span>
+      </div>
+
+      <fieldset class="form-group query-group" aria-describedby="error-query">
+        <legend>Query Type <span class="required" aria-hidden="true">*</span></legend>
+        
+        <div class="radio-group">
+          <label class="radio-option" for="general">
+            <input type="radio" id="general" name="queryType" value="general">
+            <span class="custom-radio"></span>
+            <span class="label-text">General Enquiry</span>
+          </label>
+
+          <label class="radio-option" for="support">
+            <input type="radio" id="support" name="queryType" value="support">
+            <span class="custom-radio"></span>
+            <span class="label-text">Support Request</span>
+          </label>
+        </div>
+        <span id="error-query" class="error-msg">Please select a query type</span>
+      </fieldset>
+
+      <div class="form-group">
+        <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+        <textarea id="message" name="message" rows="4" aria-describedby="error-message"></textarea>
+        <span id="error-message" class="error-msg">This field is required</span>
+      </div>
+
+      <div class="form-group consent-group">
+        <div class="checkbox-wrapper">
+          <input type="checkbox" id="consent" name="consent" aria-describedby="error-consent">
+          <label for="consent">I consent to being contacted by the team <span class="required" aria-hidden="true">*</span></label>
+        </div>
+        <span id="error-consent" class="error-msg">To submit this form, please consent to being contacted</span>
+      </div>
+
+      <button type="submit">Submit</button>
+
+    </form>
+  </main>
+  
+  <script src="script.js"></script>
+</body>
+</html>
